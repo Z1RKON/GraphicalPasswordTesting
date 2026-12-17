@@ -1,0 +1,6 @@
+flowchart TB
+    A([Запуск pytest]) --> B["tests/automated/\ntest_automated.py"]
+    B --> C{Факт == ожидание?}
+    C -->|да| D([PASSED])
+    C -->|нет| E([FAILED])
+    B --> F["Smoke: импорт, set/verify,\nPatternInputState"]

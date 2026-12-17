@@ -1,0 +1,14 @@
+flowchart TB
+    user((Пользователь))
+
+    subgraph system["«system» GraphicalPassword"]
+        R1["«use case»\nR1 Задать пароль"]
+        R2["«use case»\nR2 Сохранить между сессиями"]
+        R3["«use case»\nR3 Разблокировать"]
+        R4["«use case»\nR4 Отклонить неверный ввод"]
+    end
+
+    user --> R1
+    user --> R3
+    R1 --> R2
+    R3 --> R4

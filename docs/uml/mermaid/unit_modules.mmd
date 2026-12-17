@@ -1,0 +1,26 @@
+classDiagram
+    direction LR
+
+    namespace tests_unit {
+        class TestPattern {
+            +test_are_adjacent()
+            +test_normalize()
+            +test_jump_middle()
+        }
+        class TestPasswordService {
+            +test_set_and_verify()
+            +test_persistence()
+            +test_clear()
+        }
+    }
+
+    namespace src {
+        class PatternModule {
+            <<module>>
+        }
+        class PasswordService {
+        }
+    }
+
+    TestPattern ..> PatternModule : tests
+    TestPasswordService ..> PasswordService : tests

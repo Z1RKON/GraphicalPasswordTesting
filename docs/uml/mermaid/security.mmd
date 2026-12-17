@@ -1,0 +1,13 @@
+flowchart TB
+    subgraph tests["«component» SecurityTests"]
+        T1["hash SHA-256\nбез plaintext"]
+        T2["отказ пустого шаблона"]
+        T3["невалидный set\nфайл не создаётся"]
+    end
+
+    svc["«component»\nPasswordService"]
+    store[("JSON storage")]
+
+    tests --> svc
+    svc --> store
+    T1 -.->|"assert"| store

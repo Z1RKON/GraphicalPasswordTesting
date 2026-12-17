@@ -1,0 +1,9 @@
+flowchart TB
+    subgraph node["«node» Windows PC"]
+        gui["«artifact» gui.app\nTkinter"]
+        svc["«component» PasswordService"]
+        domain["«component» pattern\n(domain)"]
+    end
+
+    gui --> svc
+    svc --> domain

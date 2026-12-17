@@ -1,0 +1,11 @@
+flowchart LR
+    actor["«actor»\nТестировщик"]
+    spec["«artifact»\nСпецификация\nдлина ≥ 4\nточки 0–8\nсвязи соседей"]
+
+    subgraph sut["«component» SUT — чёрный ящик"]
+        validator["Валидатор шаблона\nnormalize_raw_points"]
+    end
+
+    actor -->|"вход: points[]"| validator
+    validator -->|"выход: ok, message"| actor
+    spec -.->|"тест-кейсы"| actor

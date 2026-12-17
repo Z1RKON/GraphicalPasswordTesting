@@ -1,0 +1,45 @@
+classDiagram
+    direction TB
+
+    class PatternValidationResult {
+        +bool ok
+        +tuple~int~ normalized
+        +str message
+    }
+
+    class PatternModule {
+        <<module>>
+        +normalize_raw_points(points) PatternValidationResult
+        +are_adjacent(a, b) bool
+        +expand_step(cur, nxt, visited) list
+    }
+
+    class PasswordService {
+        -Path storage_path
+        -str _password_hash
+        -str _salt
+        +validate_pattern(points) PatternValidationResult
+        +set_password(points) PatternValidationResult
+        +verify(points) tuple
+        +clear() void
+    }
+
+    class PatternInputState {
+        -list~int~ raw_points
+        +add_point(index) void
+        +commit() tuple
+        +reset() void
+    }
+
+    class GraphicalPasswordApp {
+        -PasswordService service
+        -PatternInputState state
+        -Canvas canvas
+        +run() void
+    }
+
+    PasswordService ..> PatternModule : uses
+    PasswordService ..> PatternValidationResult : creates
+    PatternInputState ..> PatternModule : uses
+    GraphicalPasswordApp --> PasswordService : 1
+    GraphicalPasswordApp --> PatternInputState : 1
